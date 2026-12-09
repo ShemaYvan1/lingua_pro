@@ -157,7 +157,7 @@ def clean_course_form(form):
     """Validate the add/edit course form. Returns (data, error)."""
     data = {k: form.get(k, "").strip()
             for k in ("name", "language", "level", "schedule", "teacher")}
-    try:    
+    try:
         data["max_students"] = int(form.get("max_students", "").strip())
     except ValueError:
         data["max_students"] = None
